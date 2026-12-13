@@ -186,9 +186,9 @@ function drawChart(el, history, rangeDays) {
       .join("");
   const css = getComputedStyle(document.documentElement);
   const series = [
-    ["hf", css.getPropertyValue("--bench"), "5 5", 2],
-    ["spy", css.getPropertyValue("--ink"), "5 5", 1.75],
-    ["v", css.getPropertyValue("--cobalt"), "", 2.75],
+    ["hf", css.getPropertyValue("--hf"), "5 5", 2],
+    ["spy", css.getPropertyValue("--spy"), "", 1.5],
+    ["v", css.getPropertyValue("--bot"), "", 2.75],
   ];
   for (const [key, color, dash, w] of series) {
     const d = path(key);
@@ -248,6 +248,37 @@ function fillTable(tbody, rows, cols, empty) {
   }
 }
 
+function fillTicker(el, bot) {
+  el.innerHTML = "";
+  const tick = (label, value, sub, toneValue) => {
+    const t = document.createElement("span");
+    t.className = "tick";
+    const b = document.createElement("b");
+    b.textContent = label;
+    const v = document.createElement("span");
+    v.textContent = value;
+    t.append(b, v);
+    if (sub != null) {
+      const s = document.createElement("span");
+      s.textContent = sub;
+      tone(s, toneValue);
+      t.append(s);
+    }
+    el.append(t);
+  };
+  if (bot.last) tick("Net worth", money(bot.last.net_worth), signed(bot.pnl) + " P&L", bot.pnl);
+  for (const p of bot.positions) {
+    const move = p.mark != null && +p.avg_price ? (+p.mark / +p.avg_price - 1) * (p.direction === "short" ? -1 : 1) : null;
+    tick(
+      p.symbol,
+      price(p.mark ?? p.avg_price),
+      move == null ? null : (move >= 0 ? "+" : "") + (move * 100).toFixed(2) + "%",
+      move ?? 0
+    );
+  }
+  if (!bot.positions.length) tick("Positions", "none open");
+}
+
 async function renderBot(id) {
   const $ = (s) => document.getElementById(s);
   let bot;
@@ -261,13 +292,17 @@ async function renderBot(id) {
     return;
   }
   setState($("state"), bot);
+  fillTicker($("ticker"), bot);
   if (bot.last) {
-    $("h-nw").textContent = money(bot.last.net_worth);
+    $("hero-nw").textContent = money(bot.last.net_worth);
+    if (bot.last.spy_value != null) $("v-spy").textContent = money(+bot.last.spy_value);
+    if (bot.last.hf_value != null) $("v-hf").textContent = money(+bot.last.hf_value);
+    if ($("h-nw")) $("h-nw").textContent = money(bot.last.net_worth);
     if (bot.vsSpy == null) {
-      $("h-vs").textContent = "level with";
+      $("h-vs").textContent = "Level with";
     } else {
       const d = bot.vsSpy;
-      $("h-vs").textContent = Math.abs(d) < 0.005 ? "level with" : money(Math.abs(d)) + (d > 0 ? " ahead of" : " behind");
+      $("h-vs").textContent = Math.abs(d) < 0.005 ? "Level with" : money(Math.abs(d)) + (d > 0 ? " ahead of" : " behind");
       tone($("h-vs"), d);
     }
     $("updated").textContent =
@@ -279,6 +314,7 @@ async function renderBot(id) {
   if (bot.vsHf != null) tone($("f-hf"), bot.vsHf);
   $("f-costs").textContent = bot.last ? money(bot.last.costs) : "—";
   $("f-open").textContent = String(bot.positions.length);
+  if (bot.born) $("f-days").textContent = String(Math.max(1, Math.ceil((Date.now() - bot.born) / 86400e3)));
 
   let range = 0;
   const chart = $("chart");
