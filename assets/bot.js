@@ -280,7 +280,8 @@ function fillTicker(el, bot) {
 }
 
 async function renderBot(id) {
-  const $ = (s) => document.getElementById(s);
+  // Missing elements get a detached stand-in, so a page cached from an older version can't stop the script.
+  const $ = (s) => document.getElementById(s) || document.createElement("span");
   let bot;
   try {
     const project = (await loadProjects("../")).find((p) => p.id === id);
@@ -317,7 +318,8 @@ async function renderBot(id) {
   if (bot.born) $("f-days").textContent = String(Math.max(1, Math.ceil((Date.now() - bot.born) / 86400e3)));
 
   let range = 0;
-  const chart = $("chart");
+  const chart = document.getElementById("chart");
+  if (!chart) return;
   const redraw = () => drawChart(chart, bot.history, range);
   redraw();
   new ResizeObserver(redraw).observe(chart);
@@ -330,7 +332,7 @@ async function renderBot(id) {
   }
 
   fillTable(
-    $("positions"),
+    document.getElementById("positions") || document.createElement("tbody"),
     bot.positions,
     [
       [(r) => r.symbol],
@@ -344,7 +346,7 @@ async function renderBot(id) {
     "No open positions right now."
   );
   fillTable(
-    $("trades"),
+    document.getElementById("trades") || document.createElement("tbody"),
     [...bot.trades].sort((a, b) => +b.id - +a.id).slice(0, 20),
     [
       [(r) => fmtDate.format(new Date(r.closed_at))],
