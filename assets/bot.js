@@ -289,7 +289,7 @@ async function renderBot(id) {
   } catch (e) {
     $("state").classList.add("off");
     $("state").textContent = "Live data unavailable right now";
-    $("updated").textContent = "Couldn't load the bot's numbers. Refresh the page to try again.";
+    $("updated").textContent = "The bot's data couldn't be loaded. Refresh the page to try again.";
     return;
   }
   setState($("state"), bot);
@@ -357,6 +357,6 @@ async function renderBot(id) {
       [(r) => signed(+r.pnl), true, (r) => +r.pnl],
       [(r) => r.reason],
     ],
-    "No closed trades yet. They'll show up here once the bot sells something."
+    "No closed trades yet. They will appear here once the bot closes a position."
   );
 }

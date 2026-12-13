@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Survival Bot | Addy's trading bots</title>
-  <meta name="description" content="My trading bot that pays rent to stay alive. Live results against SPY and hedge funds.">
+  <meta name="description" content="A trading bot that pays a daily cost of living and has to trade profitably to stay alive. Live results against SPY and hedge funds.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site.css?v=4">
+  <link rel="stylesheet" href="../assets/site.css?v=5">
 </head>
 <body>
   <div class="wrap">
@@ -71,15 +71,15 @@
           </div>
         </div>
         <div class="chart" id="chart"></div>
-        <p class="chart-note">SPY follows the S&amp;P 500 and QAI is an ETF that copies hedge fund returns. Neither of them pays rent, but my bot does, so it has to beat them by more than it spends staying alive.</p>
+        <p class="chart-note">SPY tracks the S&amp;P 500 and QAI is an ETF that tracks hedge fund returns. Neither has a cost of living, but the bot does, so it needs to beat them by more than it spends to stay alive.</p>
       </section>
 
       <section class="two-col" aria-label="How it works">
         <div class="pane">
           <h2>How it works</h2>
-          <p>The bot starts with $100 of paper money and has to pay rent to stay alive. Rent is $0.05 a day and goes up 5% every month. If it ever drops to $10, it sells everything and shuts down for good. When it's running low on money it starts betting bigger to try and save itself, but there are hard limits on how far it can go.</p>
-          <p>Every day it looks at eight markets across crypto, US stocks, gold and currencies, and ranks them by how much they've moved over the last 60 days. It holds the top three. It sells one when it falls out of the top five or hits its stop loss. Each trade risks 2% of the money it has.</p>
-          <p style="margin-bottom: 0">Before it trades, it also checks that the prices it's looking at are recent. If a market's data looks old or frozen, it just skips that market for the day.</p>
+          <p>The bot starts with $100 of paper money and pays a cost of living to stay alive. It's $0.05 a day and increases by 5% each month. If its net worth falls to $10, it closes all positions and stops trading permanently. When its funds start running low, it takes larger positions to try to recover, within fixed risk limits.</p>
+          <p>Each day it ranks eight markets across crypto, US stocks, gold and currencies by their performance over the last 60 days, and holds the top three. It sells a position when that market drops out of the top five or hits its stop loss. Each trade risks 2% of its net worth.</p>
+          <p style="margin-bottom: 0">Before trading, it checks that its price data is up to date. If a market's data is out of date, it skips that market for the day rather than trade on old prices.</p>
         </div>
         <div class="pane">
           <h2>The details</h2>
@@ -89,7 +89,7 @@
             <div><dt>Decides</dt><dd>Once a day, on daily closing prices</dd></div>
             <div><dt>Checks</dt><dd>Every 4 hours: stops, costs, open P&amp;L</dd></div>
             <div><dt>Risk</dt><dd>2% of net worth per trade, 3 ATR stop</dd></div>
-            <div><dt>Rent</dt><dd>$0.05 a day, up 5% each month. Dies at $10</dd></div>
+            <div><dt>Cost of living</dt><dd>$0.05 a day, up 5% each month. Stops at $10</dd></div>
             <div><dt>Tools</dt><dd>Python, SQLite, pytest, GitHub, Yahoo and Coinbase data</dd></div>
           </dl>
         </div>
@@ -97,10 +97,10 @@
 
       <section class="pane" aria-labelledby="research-title">
         <h2 id="research-title" style="margin-bottom: 12px">What the backtests found</h2>
-        <p>I picked every setting using one stretch of history (Dec 2023 to Jun 2025), then tested it on periods the bot had never seen. Each number below is the middle result from lots of test runs. Every run starts with $100 and a new one starts every 14 days. Trading P&amp;L is before rent.</p>
+        <p>I chose every setting using one period of history (Dec 2023 to Jun 2025), then tested the bot on periods it had never seen. Each figure below is the median result across many test runs. Every run starts with $100, with a new run starting every 14 days. Trading P&amp;L is shown before the cost of living.</p>
         <div class="table-wrap wide" style="margin-top: 22px">
           <table>
-            <caption>Vs just buying and holding</caption>
+            <caption>Vs buying and holding</caption>
             <thead><tr><th>Period</th><th class="r">Bot</th><th class="r">SPY</th><th class="r">Hedge funds</th><th class="r">Bot Sharpe</th><th class="r">SPY Sharpe</th></tr></thead>
             <tbody>
               <tr><td>2019 to Nov 2023, 103 one-year runs</td><td class="r">+$28.96</td><td class="r">+$12.24</td><td class="r">+$1.28</td><td class="r">0.32</td><td class="r">0.60</td></tr>
@@ -109,23 +109,23 @@
             </tbody>
           </table>
         </div>
-        <p class="table-note">The bot made more than SPY in two out of three periods and beat the hedge fund ETF in all three. But it had bigger drops (its usual worst drop was 29% vs 18% for SPY in 2019 to 2023) and made less for the risk it took. Once you take rent out, just holding SPY still did better.</p>
+        <p class="table-note">The bot outperformed SPY in two of the three periods and the hedge fund ETF in all three. However, it had larger drawdowns (a typical worst drop of 29% vs 18% for SPY in 2019 to 2023) and lower returns relative to its risk. After the cost of living, simply holding SPY still performed better.</p>
         <div class="table-wrap wide" style="margin-top: 32px">
           <table>
-            <caption>Everything I tried (2019 to Nov 2023)</caption>
+            <caption>Strategies tested (2019 to Nov 2023)</caption>
             <thead><tr><th>Strategy</th><th class="r">Runs that grew</th><th class="r">Trading P&amp;L</th><th class="r">Sharpe</th></tr></thead>
             <tbody>
-              <tr><td>Built-in breakout (what the bot came with)</td><td class="r">33%</td><td class="r">+$9.02</td><td class="r">-1.32</td></tr>
+              <tr><td>Built-in breakout (the starting strategy)</td><td class="r">33%</td><td class="r">+$9.02</td><td class="r">-1.32</td></tr>
               <tr><td>Fear rebound: buy when the VIX and Crypto Fear &amp; Greed show panic</td><td class="r">33%</td><td class="r">+$14.25</td><td class="r">-0.60</td></tr>
-              <tr><td>Dual momentum, sitting in cash when nothing is going up</td><td class="r">36%</td><td class="r">+$13.65</td><td class="r">-0.69</td></tr>
+              <tr><td>Dual momentum, holding cash when no market is rising</td><td class="r">36%</td><td class="r">+$13.65</td><td class="r">-0.69</td></tr>
               <tr><td>Dual momentum, always holding the top 3, 1% risk per trade</td><td class="r">43%</td><td class="r">+$19.21</td><td class="r">-0.23</td></tr>
               <tr><td>Dual momentum with all 11 S&amp;P 500 sector ETFs added</td><td class="r">47%</td><td class="r">+$23.07</td><td class="r">0.11</td></tr>
-              <tr class="mine"><td>Dual momentum, always holding the top 3, 2% risk per trade (what's running now)</td><td class="r">53%</td><td class="r">+$28.96</td><td class="r">0.32</td></tr>
+              <tr class="mine"><td>Dual momentum, always holding the top 3, 2% risk per trade (currently live)</td><td class="r">53%</td><td class="r">+$28.96</td><td class="r">0.32</td></tr>
             </tbody>
           </table>
         </div>
         <h3 style="margin-top: 32px">What didn't work</h3>
-        <p style="margin-top: 8px">My first idea was to buy when everyone is scared, because people panic sell and prices drop further than they should. It won between 69% and 100% of its trades, but the wins were too small to cover rent. From mid 2025 it also kept buying crypto while crypto kept falling. Testing it on data it hadn't seen caught this before I put it live. I tried only buying when the long term trend was still up, which is the usual fix, but that didn't help either, so I dropped the idea. I also tried giving the bot all eleven US sector ETFs to pick from. That made it worse, because they took the spots that crypto, gold and FX were using, and those are where most of the profit comes from.</p>
+        <p style="margin-top: 8px">My first idea was to buy when market fear is extreme, since panic selling tends to push prices below fair value. It won between 69% and 100% of its trades, but the gains were too small to cover the cost of living, and from mid 2025 it kept buying crypto through a long decline. Testing on unseen data caught this before it went live. Adding a long-term uptrend filter, the usual fix, didn't improve it, so I dropped the idea. I also tested adding all eleven US sector ETFs to give the bot more options. Results got worse, because the sector ETFs took positions away from crypto, gold and FX, which drive most of the returns.</p>
       </section>
 
       <section class="pane" aria-labelledby="pos-title">
@@ -151,9 +151,9 @@
   </main>
 
   <footer class="wrap site-foot">
-    Built on top of the open source <a href="https://github.com/Jack-ops882/survival-core">survival-core</a> framework. The strategies, sentiment data, stats, research tools and this website are what I added. It's all paper trading so no real money is used, and past results don't guarantee anything.
+    Built on the open source <a href="https://github.com/Jack-ops882/survival-core">survival-core</a> framework. The strategies, sentiment data feeds, statistics, research tools and this website are my own additions. All trading is paper trading, so no real money is used, and past results are not a guarantee of future performance.
   </footer>
-  <script src="../assets/bot.js?v=4"></script>
+  <script src="../assets/bot.js?v=5"></script>
   <script>renderBot("survival-bot");</script>
 </body>
 </html>

@@ -2,7 +2,7 @@
   {
     "id": "survival-bot",
     "name": "Survival Bot",
-    "summary": "My first bot. It pays rent every day to stay alive, so it has to make money to survive. It trades crypto, US stocks, gold and FX.",
+    "summary": "A bot that pays a daily cost of living and has to trade profitably to stay alive. Trades crypto, US stocks, gold and FX using a momentum strategy.",
     "page": "survival-bot/",
     "data": "https://raw.githubusercontent.com/addyajjiboina/survival-trading-bot/main/paper/dashboard/",
     "start": 100,
