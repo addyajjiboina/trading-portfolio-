@@ -150,3 +150,6 @@ td.note { white-space: normal; color: var(--graphite); }
 @media (prefers-reduced-motion: no-preference) {
   .headline .live-n { transition: color 400ms ease; }
 }
+
+/* Long row labels in the research tables wrap, so the numbers stay on screen on a phone. */
+.tables td:first-child { white-space: normal; min-width: 11rem; }
