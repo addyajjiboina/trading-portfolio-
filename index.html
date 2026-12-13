@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Addy's trading bots</title>
+  <meta name="description" content="Paper-trading bots, tested before they trade, with live results.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-head">
+      <a href="./">Addy</a>
+      <nav><a href="https://github.com/addyajjiboina">GitHub</a></nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <h1>Trading bots that have to earn their keep.</h1>
+        <p>I'm Addy, a finance student building and testing trading bots. Each one starts with $100 of paper money, is backtested on years of real prices before it trades, and publishes every run, so the numbers below are live.</p>
+      </section>
+
+      <section aria-labelledby="projects-title" style="padding-top: 8px">
+        <h2 id="projects-title">Projects</h2>
+        <ul class="projects" id="projects">
+          <li class="project"><span class="muted">Loading projects</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      Paper trading only: no real money is traded. Results are simulated and past performance doesn't predict future results.
+    </footer>
+  </div>
+  <script src="assets/bot.js"></script>
+  <script>renderHome();</script>
+</body>
+</html>

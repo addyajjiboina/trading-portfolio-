@@ -1,0 +1,11 @@
+[
+  {
+    "id": "survival-bot",
+    "name": "Survival Bot",
+    "summary": "A paper-trading bot that pays a rising cost of living and has to out-earn it. Trades crypto, US stocks, gold and FX on dual momentum.",
+    "page": "survival-bot/",
+    "data": "https://raw.githubusercontent.com/addyajjiboina/survival-trading-bot/main/paper/dashboard/",
+    "start": 100,
+    "launched": "2026-12-12"
+  }
+]

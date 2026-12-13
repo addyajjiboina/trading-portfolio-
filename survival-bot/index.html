@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Survival Bot | Addy's trading bots</title>
+  <meta name="description" content="A paper-trading bot that pays a rising cost of living and has to out-earn it. Live results against SPY and hedge funds.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-head">
+      <a href="../">Addy</a>
+      <nav><a href="../">All projects</a><a href="https://github.com/addyajjiboina/survival-trading-bot">Code</a></nav>
+    </header>
+
+    <main>
+      <section class="bot-hero">
+        <span class="state" id="state">Loading live data</span>
+        <h1 class="headline">Survival Bot is worth <span class="live-n" id="h-nw">$100.00</span>, <span class="live-n" id="h-vs">level with</span> $100 held in the S&amp;P 500 since day one.</h1>
+        <p class="updated" id="updated">Loading the latest run.</p>
+      </section>
+
+      <dl class="figures num">
+        <div><dt>Trading P&amp;L</dt><dd id="f-pnl">—</dd></div>
+        <div><dt>Vs hedge funds</dt><dd id="f-hf">—</dd></div>
+        <div><dt>Paid to live</dt><dd id="f-costs">—</dd></div>
+        <div><dt>Open positions</dt><dd id="f-open">—</dd></div>
+      </dl>
+
+      <section aria-labelledby="chart-title">
+        <div class="chart-head">
+          <div>
+            <h2 id="chart-title">Net worth since launch</h2>
+            <div class="legend">
+              <span><i></i>Survival Bot</span>
+              <span><i class="spy"></i>SPY, $100 held</span>
+              <span><i class="hf"></i>Hedge funds (QAI), $100 held</span>
+            </div>
+          </div>
+          <div class="ranges" role="group" aria-label="Time range">
+            <button type="button" data-days="7" aria-pressed="false">1W</button>
+            <button type="button" data-days="30" aria-pressed="false">1M</button>
+            <button type="button" data-days="0" aria-pressed="true">All</button>
+          </div>
+        </div>
+        <div class="chart" id="chart"></div>
+        <p class="small muted" style="margin-top: 14px">SPY tracks the S&amp;P 500; QAI is an ETF built to track hedge fund returns. Neither pays a cost of living. The bot does, so it has to beat them by more than it spends to stay alive.</p>
+      </section>
+
+      <section aria-labelledby="how-title" class="two-col">
+        <div>
+          <h2 id="how-title">How it works</h2>
+          <p>Survival Bot starts with $100 of paper money and pays rent to stay alive: $0.05 a day, rising 5% every month, taken out of its net worth by the minute. If net worth falls to $10 it closes everything and never trades again. When its runway gets short, a survival instinct makes it bet bigger, inside hard limits.</p>
+          <p>Once a day it ranks eight markets across crypto, US stocks, gold and currencies by how they moved over the last 60 days, and holds the three strongest. It sells a market when it drops out of the top five or hits its stop-loss, which is set three average daily ranges below the entry. Each trade risks 2% of net worth.</p>
+          <p>Before trading, it checks every market's prices are fresh, and leaves out any market whose data has gone stale, so it never acts on a frozen feed.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Strategy</dt><dd>Dual momentum, always invested in the top 3</dd></div>
+          <div><dt>Markets</dt><dd>BTC, ETH, SOL, SPY, NVDA, GLD, gold futures, EUR/USD</dd></div>
+          <div><dt>Decides</dt><dd>Once a day, on daily closing prices</dd></div>
+          <div><dt>Checks</dt><dd>Every 4 hours: stops, costs, open P&amp;L</dd></div>
+          <div><dt>Risk</dt><dd>2% of net worth per trade, 3 ATR stop</dd></div>
+          <div><dt>Cost of living</dt><dd>$0.05 a day, +5% a month; dies at $10</dd></div>
+          <div><dt>Tools</dt><dd>Python, SQLite, pytest, GitHub, Yahoo and Coinbase data</dd></div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="research-title">
+        <h2 id="research-title">What the backtests found</h2>
+        <p>Every setting was chosen on one stretch of history (Dec 2023 to Jun 2025) and then judged on periods it had never seen. Each figure is the median across many runs that each start with $100, a new one every 14 days. Trading P&amp;L is before the cost of living.</p>
+        <div class="tables">
+          <div class="table-wrap">
+            <table>
+              <caption>Against buying and holding</caption>
+              <thead><tr><th>Period</th><th class="r">Bot</th><th class="r">SPY</th><th class="r">Hedge funds</th><th class="r">Bot Sharpe</th><th class="r">SPY Sharpe</th></tr></thead>
+              <tbody class="num">
+                <tr><td>2019 to Nov 2023, 103 one-year runs</td><td class="r">+$28.96</td><td class="r">+$12.24</td><td class="r">+$1.28</td><td class="r">0.32</td><td class="r">0.60</td></tr>
+                <tr><td>Dec 2023 to Jun 2025, 29 six-month runs (tuning period)</td><td class="r">+$18.93</td><td class="r">+$10.05</td><td class="r">+$2.51</td><td class="r">0.90</td><td class="r">1.59</td></tr>
+                <tr><td>Jul 2025 to Dec 2026, 25 six-month runs</td><td class="r">+$7.23</td><td class="r">+$8.21</td><td class="r">+$5.31</td><td class="r">-0.12</td><td class="r">1.33</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted" style="margin-top: -32px">The bot made more than SPY in two of three periods and beat the hedge fund tracker in all three, but with bigger drops (a typical worst fall of 29% against SPY's 18% in 2019 to 2023) and less return for each unit of risk. After paying its cost of living, holding SPY still came out ahead.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Strategies tried, 2019 to Nov 2023</caption>
+              <thead><tr><th>Strategy</th><th class="r">Runs that grew</th><th class="r">Trading P&amp;L</th><th class="r">Sharpe</th></tr></thead>
+              <tbody class="num">
+                <tr><td>Built-in breakout (the starting point)</td><td class="r">33%</td><td class="r">+$9.02</td><td class="r">-1.32</td></tr>
+                <tr><td>Fear rebound plus breakout: buy panics measured by the VIX and Crypto Fear &amp; Greed</td><td class="r">33%</td><td class="r">+$14.25</td><td class="r">-0.60</td></tr>
+                <tr><td>Dual momentum, cash when nothing is rising</td><td class="r">36%</td><td class="r">+$13.65</td><td class="r">-0.69</td></tr>
+                <tr><td>Dual momentum, always holding the top 3, 1% risk</td><td class="r">43%</td><td class="r">+$19.21</td><td class="r">-0.23</td></tr>
+                <tr class="mine"><td>Dual momentum, always holding the top 3, 2% risk (running live)</td><td class="r">53%</td><td class="r">+$28.96</td><td class="r">0.32</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3>What didn't work</h3>
+            <p style="margin-top: 10px">My first idea was contrarian: buy when fear is extreme, because emotional selling overshoots. It won 69% to 100% of its trades, but the wins were too small to cover the cost of living, and from mid 2025 it kept buying crypto through a long slide. Testing it on unseen data caught that before it went live. Requiring an uptrend before buying, the usual fix, didn't help either, so I dropped it.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="live-title">
+        <h2 id="live-title">Live positions and trades</h2>
+        <div class="tables">
+          <div class="table-wrap">
+            <table>
+              <caption>Open positions</caption>
+              <thead><tr><th>Market</th><th>Asset class</th><th>Side</th><th class="r">Entry</th><th class="r">Price now</th><th class="r">Stop</th><th class="r">Open P&amp;L</th></tr></thead>
+              <tbody id="positions"><tr><td colspan="7" class="note">Loading</td></tr></tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption>Closed trades</caption>
+              <thead><tr><th>Closed</th><th>Market</th><th>Side</th><th class="r">Entry</th><th class="r">Exit</th><th class="r">P&amp;L</th><th>Why it closed</th></tr></thead>
+              <tbody id="trades"><tr><td colspan="7" class="note">Loading</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      Built on the open-source <a href="https://github.com/Jack-ops882/survival-core">survival-core</a> framework; the strategies, sentiment data feeds, statistics, research tools and this site are my additions. Paper trading only: no real money is traded, and past performance doesn't predict future results.
+    </footer>
+  </div>
+  <script src="../assets/bot.js"></script>
+  <script>renderBot("survival-bot");</script>
+</body>
+</html>
