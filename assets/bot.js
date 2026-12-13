@@ -289,7 +289,7 @@ async function renderBot(id) {
   } catch (e) {
     $("state").classList.add("off");
     $("state").textContent = "Live data unavailable right now";
-    $("updated").textContent = "The bot's numbers couldn't be loaded from GitHub. Refresh the page to try again.";
+    $("updated").textContent = "Couldn't load the bot's numbers. Refresh the page to try again.";
     return;
   }
   setState($("state"), bot);
@@ -307,7 +307,7 @@ async function renderBot(id) {
       tone($("h-vs"), d);
     }
     $("updated").textContent =
-      "Last run " + fmtStamp.format(new Date(bot.last.ts)) + " (your time). Updates every 4 hours, straight from the bot's GitHub repo.";
+      "Last updated " + fmtStamp.format(new Date(bot.last.ts)) + " (your time). It updates every 4 hours.";
   }
   $("f-pnl").textContent = signed(bot.pnl);
   tone($("f-pnl"), bot.pnl);
@@ -357,6 +357,6 @@ async function renderBot(id) {
       [(r) => signed(+r.pnl), true, (r) => +r.pnl],
       [(r) => r.reason],
     ],
-    "No closed trades yet. The first ones show up here when a position is sold."
+    "No closed trades yet. They'll show up here once the bot sells something."
   );
 }
